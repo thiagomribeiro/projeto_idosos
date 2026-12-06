@@ -36,7 +36,7 @@ Configure em **Settings → Secrets and variables → Actions**:
 | Secret | `FTP_SERVER` | `ftp.ifhost.gru.br` (só o endereço, sem pasta) |
 | Secret | `FTP_USERNAME` | usuário de FTP do cPanel |
 | Secret | `FTP_PASSWORD` | senha desse usuário |
-| Variable (opcional) | `FTP_SERVER_DIR` | pasta de destino, relativa ao início da conta de FTP; padrão `public_html/info042026/projeto-idosos/` (precisa terminar com `/`) |
+| Variable (opcional) | `FTP_SERVER_DIR` | pasta de destino, relativa ao início da conta de FTP; padrão `public_html/info042026/projeto_idosos/` (precisa terminar com `/`) |
 | Variable (opcional) | `FTP_PROTOCOL` | `ftps` (padrão) ou `ftp` se o servidor não aceitar TLS |
 | Variable (opcional) | `FTP_PORT` | padrão `21` |
 
