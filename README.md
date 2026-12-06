@@ -33,10 +33,10 @@ Configure em **Settings → Secrets and variables → Actions**:
 
 | Tipo | Nome | Exemplo |
 | --- | --- | --- |
-| Secret | `FTP_SERVER` | `ftp.seudominio.com.br` |
+| Secret | `FTP_SERVER` | `ftp.ifhost.gru.br` (só o endereço, sem pasta) |
 | Secret | `FTP_USERNAME` | usuário de FTP do cPanel |
 | Secret | `FTP_PASSWORD` | senha desse usuário |
-| Variable (opcional) | `FTP_SERVER_DIR` | pasta de destino; padrão `public_html/` (precisa terminar com `/`) |
+| Variable (opcional) | `FTP_SERVER_DIR` | pasta de destino, relativa ao início da conta de FTP; padrão `public_html/info042026/projeto-idosos/` (precisa terminar com `/`) |
 | Variable (opcional) | `FTP_PROTOCOL` | `ftps` (padrão) ou `ftp` se o servidor não aceitar TLS |
 | Variable (opcional) | `FTP_PORT` | padrão `21` |
 
@@ -44,7 +44,9 @@ Se a conta de FTP criada no cPanel já começa dentro do `public_html` (ou da pa
 = `./`. O envio é incremental: só arquivos alterados são enviados, e só são apagados arquivos que o próprio deploy
 publicou antes (o estado fica em `.ftp-deploy-sync-state.json` no servidor).
 
-O site deve ficar na raiz do domínio, porque imagens e materiais usam caminhos absolutos (`/images/...`).
+O build usa caminhos relativos (`base: './'` no Vite), então o site funciona tanto na raiz do domínio quanto numa
+subpasta. Arquivos de `public/` devem ser referenciados com `asset('images/...')` (em `src/data/content.ts`), nunca
+com caminho absoluto `/images/...`.
 
 ## Estrutura
 
