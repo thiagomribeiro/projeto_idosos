@@ -1,5 +1,5 @@
 import { Button, Icon } from '../components';
-import { project } from '../data/content';
+import { asset, project } from '../data/content';
 
 export function Hero() {
   return (
@@ -35,7 +35,7 @@ export function Hero() {
 
         <div className="relative">
           <img
-            src="/images/oficina-3.jpg"
+            src={asset('images/oficina-3.jpg')}
             alt="Idosos sentados em mesas assistem à oficina no salão da UAPIG enquanto uma estudante explica o conteúdo."
             className="aspect-[4/3] w-full rounded-xl object-cover shadow-elevation-2"
           />

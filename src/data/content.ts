@@ -6,6 +6,12 @@
  * - "Banco de Questões: Quiz Kahoot"
  */
 
+/**
+ * Resolves a file in public/ against the site's base URL, so the site works
+ * both at a domain root and inside a subfolder (e.g. /info042026/projeto-idosos/).
+ */
+export const asset = (path: string) => `${import.meta.env.BASE_URL}${path}`;
+
 export const project = {
   title: 'Oficina IA e Segurança Digital',
   shortTitle: 'Detetive Digital',
@@ -21,22 +27,22 @@ export const project = {
 
 export const gallery = [
   {
-    src: '/images/oficina-3.jpg',
+    src: asset('images/oficina-3.jpg'),
     alt: 'Participantes sentados em mesas brancas assistem à apresentação de uma estudante no salão da UAPIG.',
     caption: 'Abertura da oficina no salão da UAPIG, em Guarulhos.',
   },
   {
-    src: '/images/oficina-1.jpg',
+    src: asset('images/oficina-1.jpg'),
     alt: 'Estudantes ajudam participantes, de pé ao lado das mesas, a mexer no celular.',
     caption: 'Atendimento de mesa em mesa: cada dúvida no celular resolvida com calma.',
   },
   {
-    src: '/images/oficina-2.jpg',
+    src: asset('images/oficina-2.jpg'),
     alt: 'Participantes anotam em cadernos enquanto uma estudante explica o conteúdo ao lado do projetor.',
     caption: 'Anotações, perguntas e troca de experiências durante a palestra.',
   },
   {
-    src: '/images/cartaz-oficina.png',
+    src: asset('images/cartaz-oficina.png'),
     alt: 'Cartaz da oficina IA e Segurança Digital, com carga horária de 4 horas e local na União dos Aposentados Pensionistas e Idosos de Guarulhos.',
     caption: 'Cartaz de divulgação da oficina.',
   },
@@ -335,21 +341,21 @@ export const materials = [
     icon: 'menu_book',
     title: 'Apostila do Detetive Digital',
     text: 'Os golpes mais comuns, os escudos digitais e o guia de emergência para colar na geladeira.',
-    href: '/materiais/apostila-detetive-digital.pdf',
+    href: asset('materiais/apostila-detetive-digital.pdf'),
     format: 'PDF',
   },
   {
     icon: 'smart_toy',
     title: 'Guia Prático: IA e Segurança Digital',
     text: 'Como usar a Inteligência Artificial no dia a dia e como fazer boas perguntas (prompts).',
-    href: '/materiais/apostila-ia.docx',
+    href: asset('materiais/apostila-ia.docx'),
     format: 'Word',
   },
   {
     icon: 'quiz',
     title: 'Banco de Questões do Quiz',
     text: 'As 10 perguntas usadas na dinâmica do Kahoot, com respostas e explicações.',
-    href: '/materiais/quiz-kahoot-seguranca-digital.pdf',
+    href: asset('materiais/quiz-kahoot-seguranca-digital.pdf'),
     format: 'PDF',
   },
 ];
