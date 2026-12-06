@@ -23,6 +23,29 @@ npm run build    # checagem de tipos + build de produção em dist/
 > No WSL com o projeto em `/mnt/c/...`, o Vite pode não perceber alterações nos arquivos feitas pelo Windows;
 > reinicie o `npm run dev` ou mantenha o projeto dentro do sistema de arquivos do Linux.
 
+## Deploy (cPanel)
+
+O workflow [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml) roda a cada push na `main` (ou manualmente,
+em **Actions → Build e deploy (cPanel) → Run workflow**): instala as dependências, gera o build e envia apenas a pasta
+`dist/` para o servidor por FTP. Em pull requests ele só valida o build, sem publicar.
+
+Configure em **Settings → Secrets and variables → Actions**:
+
+| Tipo | Nome | Exemplo |
+| --- | --- | --- |
+| Secret | `FTP_SERVER` | `ftp.seudominio.com.br` |
+| Secret | `FTP_USERNAME` | usuário de FTP do cPanel |
+| Secret | `FTP_PASSWORD` | senha desse usuário |
+| Variable (opcional) | `FTP_SERVER_DIR` | pasta de destino; padrão `public_html/` (precisa terminar com `/`) |
+| Variable (opcional) | `FTP_PROTOCOL` | `ftps` (padrão) ou `ftp` se o servidor não aceitar TLS |
+| Variable (opcional) | `FTP_PORT` | padrão `21` |
+
+Se a conta de FTP criada no cPanel já começa dentro do `public_html` (ou da pasta do domínio), use `FTP_SERVER_DIR`
+= `./`. O envio é incremental: só arquivos alterados são enviados, e só são apagados arquivos que o próprio deploy
+publicou antes (o estado fica em `.ftp-deploy-sync-state.json` no servidor).
+
+O site deve ficar na raiz do domínio, porque imagens e materiais usam caminhos absolutos (`/images/...`).
+
 ## Estrutura
 
 ```
