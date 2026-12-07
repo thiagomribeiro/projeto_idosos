@@ -1,0 +1,12 @@
+name: main-source-branch
+on:
+  pull_request:
+    branches: [main]
+jobs:
+  source-branch:
+    runs-on: ubuntu-latest
+    steps:
+      - if: ${{ !startsWith(github.head_ref, 'release/') && !startsWith(github.head_ref, 'hotfix/') }}
+        run: |
+          echo "PRs into main must come from release/* or hotfix/*"
+          exit 1
