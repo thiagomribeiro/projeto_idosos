@@ -20,6 +20,7 @@ const nav: NavItem[] = [
   { href: '#ia', label: 'IA', icon: 'auto_awesome' },
   { href: '#quiz', label: 'Quiz', icon: 'quiz' },
   { href: '#materiais', label: 'Materiais', icon: 'download' },
+  { href: './demandante.html', label: 'Demandante', icon: 'person', featured: true },
 ];
 
 export default function App() {

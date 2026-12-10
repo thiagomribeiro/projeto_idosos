@@ -7,4 +7,12 @@ export default defineConfig({
   // (the cPanel deploy goes to public_html/info042026/projeto_idosos/).
   base: './',
   plugins: [react(), tailwindcss()],
+  build: {
+    rollupOptions: {
+      input: {
+        main: 'index.html',
+        demandante: 'demandante.html',
+      },
+    },
+  },
 });
