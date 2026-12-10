@@ -51,18 +51,21 @@ com caminho absoluto `/images/...`.
 ## Estrutura
 
 ```
+index.html        página principal da Oficina IA e Segurança Digital
+demandante.html   página dedicada à demandante (Prof.ª Marcia Pereira),
+                  ao projeto Introdução às Tecnologias para Idosos (2018 – atual)
+                  e ao vídeo de depoimento
 src/
-  components/   componentes reutilizáveis no padrão Material 3
-                (Button, IconButton, Card, Chip/Tag, Carousel, Dialog,
-                 LinearProgress, Section, TopAppBar com navigation drawer)
-  hooks/        usePreferences: tamanho da letra e tema claro/escuro
-  sections/     seções da página (Hero, Sobre, Galeria, Pilares, Golpes,
-                Escudos, IA, Quiz, Guia de emergência, Materiais, Rodapé)
-  data/         todo o conteúdo do site (content.ts), vindo das apostilas,
-                slides e do banco de questões do quiz
+  components/     componentes reutilizáveis no padrão Material 3
+                  (Button, IconButton, Card, Chip/Tag, Carousel, Dialog,
+                   LinearProgress, Section, TopAppBar com navigation drawer)
+  hooks/          usePreferences: tamanho da letra e tema claro/escuro
+  sections/       seções da página principal e da página da demandante
+  data/           todo o conteúdo do site (content.ts), vindo das apostilas,
+                  slides, banco de questões do quiz e informações da demandante
 public/
-  images/       fotos da oficina e cartaz
-  materiais/    apostilas e quiz para download
+  images/         fotos da oficina e cartaz
+  materiais/      apostilas e quiz para download
 ```
 
 ## Acessibilidade

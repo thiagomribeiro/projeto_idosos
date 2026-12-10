@@ -1,5 +1,5 @@
 import { Button, Icon } from '../components';
-import { asset, project } from '../data/content';
+import { asset, demandante, project } from '../data/content';
 
 export function Hero() {
   return (
@@ -17,10 +17,16 @@ export function Hero() {
             A <strong className="text-on-surface">{project.title}</strong> levou estudantes de {project.course} até
             idosos de Guarulhos para ensinar, com calma e na prática, como aproveitar o celular e se proteger dos golpes.
           </p>
-          <p className="mt-4 flex items-center gap-2 text-body-lg text-on-surface-variant">
+          <p className="mt-4 flex flex-wrap items-center gap-2 text-body-lg text-on-surface-variant">
             <Icon name="edit_note" className="text-primary" />
             <span>
-              Projeto de autoria de <strong className="text-on-surface">{project.author}</strong>
+              Projeto de autoria de{' '}
+              <a
+                href={demandante.pageHref}
+                className="font-semibold text-primary underline decoration-primary/50 underline-offset-4 hover:decoration-primary"
+              >
+                {project.author}
+              </a>
             </span>
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
@@ -29,6 +35,9 @@ export function Hero() {
             </Button>
             <Button href="#quiz" variant="tonal" icon="quiz">
               Fazer o quiz
+            </Button>
+            <Button href={demandante.pageHref} variant="outlined" icon="person">
+              Sobre a demandante
             </Button>
           </div>
         </div>
