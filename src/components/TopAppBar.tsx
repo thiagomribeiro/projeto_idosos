@@ -8,11 +8,14 @@ export interface NavItem {
   href: string;
   label: string;
   icon: string;
+  featured?: boolean;
 }
 
 interface TopAppBarProps {
   title: string;
   items: NavItem[];
+  homeHref?: string;
+  brandIcon?: string;
 }
 
 /**
@@ -20,7 +23,7 @@ interface TopAppBarProps {
  * navigation drawer on small ones. Also holds the accessibility controls
  * (text size and light/dark theme).
  */
-export function TopAppBar({ title, items }: TopAppBarProps) {
+export function TopAppBar({ title, items, homeHref = '#inicio', brandIcon = 'shield_lock' }: TopAppBarProps) {
   const [scrolled, setScrolled] = useState(false);
   const [drawerOpen, setDrawerOpen] = useState(false);
   const { fontScale, increaseFont, decreaseFont, canIncrease, canDecrease, dark, toggleDark } = usePreferences();
@@ -48,27 +51,33 @@ export function TopAppBar({ title, items }: TopAppBarProps) {
         )}
       >
         <div className="mx-auto flex h-16 max-w-6xl items-center gap-2 px-2 md:px-4">
-          <IconButton icon="menu" label="Abrir menu" className="lg:hidden" onClick={() => setDrawerOpen(true)} />
-          <a href="#inicio" className="flex min-w-0 items-center gap-2 rounded-full px-2 py-1">
-            <Icon name="shield_lock" filled className="text-primary" />
+          <IconButton icon="menu" label="Abrir menu" className="xl:hidden" onClick={() => setDrawerOpen(true)} />
+          <a href={homeHref} className="state-layer flex min-w-0 items-center gap-2 rounded-full px-2 py-1">
+            <Icon name={brandIcon} filled className="text-primary" />
             <span className="hidden truncate text-title-lg font-semibold min-[26rem]:inline">{title}</span>
             <span className="sr-only min-[26rem]:hidden">{title}</span>
           </a>
-          <nav aria-label="Seções do site" className="ml-auto hidden lg:block">
+          <nav aria-label="Seções do site" className="ml-auto hidden xl:block">
             <ul className="flex items-center gap-1">
               {items.map((item) => (
                 <li key={item.href}>
                   <a
                     href={item.href}
-                    className="state-layer inline-flex min-h-12 items-center rounded-full px-3 text-label-lg font-medium text-on-surface-variant"
+                    className={cn(
+                      'state-layer inline-flex min-h-11 items-center gap-1.5 rounded-full px-3 text-label-lg font-medium whitespace-nowrap',
+                      item.featured
+                        ? 'ml-1 bg-secondary-container text-on-secondary-container'
+                        : 'text-on-surface-variant',
+                    )}
                   >
+                    {item.featured && <Icon name={item.icon} className="text-[1.125rem]" />}
                     {item.label}
                   </a>
                 </li>
               ))}
             </ul>
           </nav>
-          <div className="ml-auto flex items-center lg:ml-2" role="group" aria-label="Acessibilidade">
+          <div className="ml-auto flex items-center xl:ml-2" role="group" aria-label="Acessibilidade">
             <IconButton icon="text_decrease" label="Diminuir letra" onClick={decreaseFont} disabled={!canDecrease} />
             <span className="hidden w-12 text-center text-label-md text-on-surface-variant sm:inline" aria-live="polite">
               {Math.round(fontScale * 100)}%
@@ -86,7 +95,7 @@ export function TopAppBar({ title, items }: TopAppBarProps) {
       {/* Modal navigation drawer (small screens) */}
       <div
         className={cn(
-          'fixed inset-0 z-50 bg-scrim/40 transition-opacity duration-300 lg:hidden',
+          'fixed inset-0 z-50 bg-scrim/40 transition-opacity duration-300 xl:hidden',
           drawerOpen ? 'opacity-100' : 'pointer-events-none opacity-0',
         )}
         onClick={() => setDrawerOpen(false)}
@@ -98,7 +107,7 @@ export function TopAppBar({ title, items }: TopAppBarProps) {
         inert={!drawerOpen}
         className={cn(
           'fixed inset-y-0 left-0 z-50 w-[min(22.5rem,85vw)] rounded-r-lg bg-surface-container-low p-3 shadow-elevation-1',
-          'transition-transform duration-300 ease-emphasized lg:hidden',
+          'transition-transform duration-300 ease-emphasized xl:hidden',
           drawerOpen ? 'translate-x-0' : '-translate-x-full',
         )}
       >
@@ -106,13 +115,18 @@ export function TopAppBar({ title, items }: TopAppBarProps) {
           <span className="text-title-md font-semibold text-on-surface-variant">Navegação</span>
           <IconButton icon="close" label="Fechar menu" onClick={() => setDrawerOpen(false)} />
         </div>
-        <ul className="flex flex-col">
+        <ul className="flex flex-col gap-1">
           {items.map((item) => (
             <li key={item.href}>
               <a
                 href={item.href}
                 onClick={() => setDrawerOpen(false)}
-                className="state-layer flex min-h-14 items-center gap-3 rounded-full px-4 text-label-lg font-medium text-on-surface-variant"
+                className={cn(
+                  'state-layer flex min-h-14 items-center gap-3 rounded-full px-4 text-label-lg font-medium',
+                  item.featured
+                    ? 'mt-1 bg-secondary-container text-on-secondary-container'
+                    : 'text-on-surface-variant',
+                )}
               >
                 <Icon name={item.icon} />
                 {item.label}
