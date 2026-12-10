@@ -359,3 +359,53 @@ export const materials = [
     format: 'PDF',
   },
 ];
+
+export const demandante = {
+  name: 'Prof.ª Marcia Pereira',
+  shortName: 'Marcia Pereira',
+  role: 'Demandante e autora do projeto',
+  projectTitle: 'Introdução às Tecnologias para Idosos',
+  period: '2018 – em andamento',
+  startYear: '2018',
+  status: 'Em andamento',
+  pageHref: './demandante.html',
+  homeHref: './index.html',
+  paragraphs: [
+    'É fato identificar que o uso da tecnologia é essencial para comunicação e socialização das pessoas atualmente. Fato muito presente com a pandemia da COVID-19. Neste cenário é essencial considerar que os idosos também precisam ser alfabetizados digitalmente ou ter a oportunidade de aprender e conhecer as tecnologias básicas, e conseguirem usá-las com autonomia e segurança.',
+    'Os idosos precisam e querem fazer do uso das tecnologias, pois entendem que estas não estão presentes somente no computador, mas também na televisão, nos eletrodomésticos, nos caixas eletrônicos entre outros equipamentos, e na maioria das atividades ou serviços realizados no dia a dia.',
+    'Depender de outras pessoas para uso da tecnologia, fragiliza a liberdade e a autonomia do idoso, ao ter que tomar decisões e as vezes realizar atividades básicas em um mundo digital, resultantes dos avanços tecnológicos, hoje tão presentes e irreversíveis.',
+    'Assim, o foco do projeto é oportunizar o aprendizado de idosos no uso de tecnologias, incentivando-os a iniciar um novo aprendizado, continuar aprendendo e superar os próprios receios e dificuldades.',
+  ],
+  highlights: [
+    {
+      icon: 'forum',
+      title: 'Comunicação e socialização',
+      text: 'A tecnologia aproxima gerações, fortalece vínculos familiares e evita o isolamento — uma necessidade que se tornou ainda mais evidente desde a pandemia da COVID-19.',
+    },
+    {
+      icon: 'devices',
+      title: 'Muito além do computador',
+      text: 'O aprendizado contempla equipamentos presentes na rotina: celular, televisão, eletrodomésticos, caixas eletrônicos e serviços digitais do dia a dia.',
+    },
+    {
+      icon: 'verified_user',
+      title: 'Liberdade e autonomia',
+      text: 'Usar a tecnologia por conta própria permite tomar decisões e realizar atividades básicas com independência e segurança, sem depender sempre de terceiros.',
+    },
+    {
+      icon: 'school',
+      title: 'Aprendizado contínuo e acolhedor',
+      text: 'Incentivo constante para iniciar novos aprendizados, continuar praticando no próprio ritmo e superar receios e dificuldades com confiança.',
+    },
+  ],
+  video: {
+    title: 'Depoimento da Professora Marcia Pereira',
+    description:
+      'Assista ao relato da demandante sobre a trajetória do projeto desde 2018, a importância da alfabetização digital na terceira idade e os resultados conquistados com os participantes.',
+    // Caso o arquivo depoimento.mp4 seja adicionado em public/videos/depoimento.mp4, basta preencher localSrc: asset('videos/depoimento.mp4')
+    localSrc: '',
+    embedUrl: 'https://drive.google.com/file/d/1jQgzWYm0NuU-JjwEdY1Ya798ORkq9-6N/preview',
+    viewUrl: 'https://drive.google.com/file/d/1jQgzWYm0NuU-JjwEdY1Ya798ORkq9-6N/view?usp=sharing',
+  },
+};
+

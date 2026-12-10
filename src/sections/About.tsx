@@ -1,5 +1,5 @@
-import { Card, Icon, Section } from '../components';
-import { project } from '../data/content';
+import { Button, Card, Icon, Section } from '../components';
+import { demandante, project } from '../data/content';
 
 const facts = [
   { icon: 'location_on', label: 'Local', value: project.venue },
@@ -26,18 +26,29 @@ export function About() {
       }
     >
       <div className="grid gap-6 lg:grid-cols-[1.3fr_1fr]">
-        <Card variant="filled" className="p-6 md:p-8">
-          <h3 className="flex items-center gap-2 text-headline-sm font-semibold">
-            <Icon name="favorite" filled className="text-primary" />O lado bom da internet
-          </h3>
-          <p className="mt-4 text-body-lg text-on-surface-variant">
-            Graças ao celular é possível fazer chamadas de vídeo com quem mora longe, receber fotos dos netos, ouvir as
-            músicas da juventude e evitar filas para pagar contas. É independência!
-          </p>
-          <p className="mt-4 text-body-lg text-on-surface-variant">
-            <strong className="text-on-surface">Perguntar não ofende e não quebra o aparelho.</strong> Usar o celular é
-            como atravessar uma rua movimentada: não precisamos ter medo, só os cuidados certos.
-          </p>
+        <Card variant="filled" className="flex flex-col justify-between p-6 md:p-8">
+          <div>
+            <h3 className="flex items-center gap-2 text-headline-sm font-semibold">
+              <Icon name="favorite" filled className="text-primary" />O lado bom da internet
+            </h3>
+            <p className="mt-4 text-body-lg text-on-surface-variant">
+              Graças ao celular é possível fazer chamadas de vídeo com quem mora longe, receber fotos dos netos, ouvir as
+              músicas da juventude e evitar filas para pagar contas. É independência!
+            </p>
+            <p className="mt-4 text-body-lg text-on-surface-variant">
+              <strong className="text-on-surface">Perguntar não ofende e não quebra o aparelho.</strong> Usar o celular é
+              como atravessar uma rua movimentada: não precisamos ter medo, só os cuidados certos.
+            </p>
+          </div>
+          <div className="mt-8 border-t border-outline-variant/60 pt-6">
+            <p className="mb-3 text-label-lg font-medium text-on-surface">
+              Esta oficina integra o projeto <strong>{demandante.projectTitle}</strong> ({demandante.period}), conduzido
+              pela {demandante.name}.
+            </p>
+            <Button href={demandante.pageHref} variant="tonal" icon="smart_display" trailingIcon="arrow_forward">
+              Conhecer a demandante e ver depoimento
+            </Button>
+          </div>
         </Card>
         <ul className="grid gap-3">
           {facts.map((fact) => (
